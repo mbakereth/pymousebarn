@@ -5,7 +5,7 @@ from datetime import datetime
 from .common import call_api, make_common_args, parse_date_columns, default_base_url
 class Event(TypedDict):
     """ 
-    Reading at a single antenna 
+    Records a mouse entering or exiting a nest box 
     """
 
     id  : int
@@ -21,7 +21,7 @@ class Event(TypedDict):
     """ the hex string for the transponder """
 
     box : int
-    """ the box number that generated the reading """
+    """ the box number the event took place in """
 
     sex: str
     """ empty string, XX or XY """
@@ -52,14 +52,13 @@ def get_events(
         to_date (str): Fetch readings to this date (inclusive), format yyyy-mm-dd
         box (int|List[int]|None): If passed, only fetch readings for this box number or these box numbers
         transponder (str|List[str]|None): If passed, only fetch readings for this transponder or these transponders (eg 00-08-1c-2b-29)
-        unique (bool): If True, filter out duplicate readings (readings on same transponder, box and antenna within 5 seconds of each other)
-        order_by (str|None): Order of returned rows. Either event_time, box,event_time or transponder,event_time. A - in front, eg box,-event_time orders by that parameter in reverse. Default event_time
+        order_by (str|None): Order of returned rows. Either event_time, box,event_time or transponder,event_time. Default event_time
         skip (int|None): Skip this number of rows. Usually used together with take.  Default 0.
         take (int|None): If greater than zero, only return at most this number of rows. Default 0 which means return all rows
         base_url (str): The base URL for calling the API (defaults to the mousebarn)
 
     Returns:
-        List[Event]: Matching readings
+        List[Event]: Matching events
 
     Raises:
         MousebarnFetchError: If the API call fails
@@ -101,7 +100,7 @@ def get_event(
         Event: The event
 
     Raises:
-        MousebarnFetchError: If the API call fails or the reading does not exist
+        MousebarnFetchError: If the API call fails or the record does not exist
 
     """
 

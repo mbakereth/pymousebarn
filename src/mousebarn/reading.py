@@ -96,7 +96,7 @@ def get_reading(
         Reading: The reading
 
     Raises:
-        MousebarnFetchError: If the API call fails or the reading does not exist
+        MousebarnFetchError: If the API call fails or the record does not exist
 
     """
 
