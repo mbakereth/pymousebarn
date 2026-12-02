@@ -1,0 +1,55 @@
+[build-system]
+requires      = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mousebarn"
+version = "0.0.1"
+description = "Python package to fetch data from the University of Zurich Mousebarn database"
+readme = "README.rst"
+authors = [{ name = "Matthew Baker", email = "matthew.baker@id.ethz.ch" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+classifiers = [
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+keywords = ["mousebarn", "mice", "rfid", "transponder", "api", "zurich"]
+dependencies = [
+    "requests",
+]
+requires-python = ">=3.12"
+
+[project.optional-dependencies]
+build = ["build", "twine"]
+dev = [
+    "dotenv-cli",
+    "sphinx",
+    "sphinx_rtd_theme",
+    "bumpver",
+    "build",
+    "twine",
+]
+
+[project.urls]
+repository    = "https://github.com/mbakereth/pymousebarn"
+documentation = "https://mattbaker.ch/pymousebarn/"
+
+[tool.bumpver]
+current_version = "0.0.1"
+version_pattern = "MAJOR.MINOR.PATCH"
+commit_message  = "bump version {old_version} -> {new_version}"
+commit          = true
+tag             = true
+push            = false
+
+[tool.bumpver.file_patterns]
+"pyproject.toml" = [
+    'current_version = "{version}"',
+    'version = "{version}"',
+]
+"src/mousebarn/__init__.py" = ['__version__ = "{version}"']
