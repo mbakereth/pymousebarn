@@ -54,8 +54,37 @@ The following functions are provided.
 * ``get_stay``
 * ``get_meetings``
 * ``get_meeting``
-* ``get_mouseactivity``
+* ``get_meetings``
 * ``get_boxactivity``
+
+Using Pandas
+------------
+
+The functions ``get_readings``, ``get_events``, ``get_stays``, ``get_meetings``,
+``get_meetings`` and ``get_boxactivity`` all create output that is compatible
+with Pandas, for example:
+
+.. code-block:: python
+
+   from mousebarn import get_meetings
+   import pandas
+
+   # only return meetings that occurred in box 40
+   meetings = get_meetings(apikey, "2025-02-27", "2025-02-28", box = 40)
+
+   df = pandas.DataFrame(meetings)
+
+Getting Help
+------------
+
+Within Python, you can use ``help()`` on any of the above functions. eg
+
+.. code-block:: python
+
+   from mousebarn import *
+   help(get_meetings)
+
+Full API documentation is also on readthedocs.io
 
 Author
 ------
