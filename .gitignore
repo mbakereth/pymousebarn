@@ -25,4 +25,5 @@ docs/build
 src/pycrossauth.egg-info/
 dist
 build
+src/mousebarn.egg-info/
 
