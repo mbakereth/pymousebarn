@@ -18,7 +18,7 @@ One you have the account,
 1. Go to ``https://ieu-clom.bioc.uzh.ch/api``
 2. Log in
 3. Click on *Manage your account*
-4. Click on *Manage your API keys
+4. Click on *Manage your API keys*
 5. Click on *Create key*
 6. Enter a name and press *Create Key*
 7. Copy the key to the clipboard, which you can do by clicking on the copy button to the right of it.
