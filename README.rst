@@ -91,13 +91,14 @@ The following functions are provided.
 * ``get_meeting``
 * ``get_meetings``
 * ``get_boxactivity``
+* ``get_mouseactivity``
 
 Using Pandas
 ------------
 
 The functions ``get_readings``, ``get_events``, ``get_stays``, ``get_meetings``,
-``get_meetings`` and ``get_boxactivity`` all create output that is compatible
-with Pandas, for example:
+``get_meetings``, ``get_mouseactivity`` and ``get_boxactivity`` all create 
+output that is compatible with Pandas, for example:
 
 .. code-block:: python
 

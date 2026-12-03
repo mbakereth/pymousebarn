@@ -37,12 +37,11 @@ def call_api(apikey: str, url: str, base_url: str=default_base_url) -> Dict[str,
                     "Could not decompress gzipped response")
 
         try:
-            data : Dict[str,Any] = json.loads(body) if body else {}
+            data : Dict[str,Any] = json.loads(body.decode("utf-8")) if body else {}
         except (ValueError, UnicodeDecodeError):
             data = {}
 
         if (response.status_code == 401):
-            print("HERE")
             raise MousebarnFetchError(MousebarnFetchErrorCode.ACCESS_DENIED, 
                 f"{response.status_code}: {data["error_description"]}" if "error_description" in data else "f{response.status_code}: Access denied")
         elif (response.status_code != 200):
