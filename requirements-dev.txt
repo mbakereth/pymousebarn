@@ -1,2 +1,7 @@
 sphinx==9.2.0
 sphinx-rtd-theme==3.1.0
+build
+twine
+rstcheck[toml]
+rstcheck[sphinx]
+
