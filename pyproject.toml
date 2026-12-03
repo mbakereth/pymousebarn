@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mousebarn"
-version = "0.0.2"
+version = "0.0.3"
 description = "Python package to fetch data from the University of Zurich Mousebarn database"
 readme = "README.rst"
 authors = [{ name = "Matthew Baker", email = "matthew.baker@id.ethz.ch" }]
@@ -37,7 +37,7 @@ dev = [
 
 [project.urls]
 repository    = "https://github.com/mbakereth/pymousebarn"
-documentation = "https://mattbaker.ch/pymousebarn/"
+documentation = "https://pymousebarn.readthedocs.io/en/latest/"
 
 [tool.bumpver]
 current_version = "0.0.1"

@@ -120,7 +120,7 @@ Within Python, you can use ``help()`` on any of the above functions. eg
    from mousebarn import *
    help(get_meetings)
 
-Full API documentation is also on readthedocs.io
+Full API documentation is at https://pymousebarn.readthedocs.io/en/latest/
 
 Author
 ------
